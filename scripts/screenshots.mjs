@@ -4,7 +4,8 @@ import { mkdirSync } from 'node:fs'
 import { resolve } from 'node:path'
 import electron from 'electron'
 
-const routes = process.argv.slice(2).length ? process.argv.slice(2) : ['day:thu', 'day:tue', 'settings', 'kit']
+const args = process.argv.slice(2).map((r) => r.replace(/^day-/, 'day:'))
+const routes = args.length ? args : ['day:thu', 'day:tue', 'settings']
 mkdirSync('docs/screenshots', { recursive: true })
 for (const route of routes) {
   const file = resolve('docs/screenshots', `${route.replace(':', '-')}.png`)

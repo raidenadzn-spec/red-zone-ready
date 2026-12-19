@@ -1,7 +1,7 @@
-import { Bell, Bot, Copy, Database, Link2, Monitor, Palette, Plus, Trash2, Type } from 'lucide-react'
+import { Bell, Bot, Copy, Database, Link2, Monitor, Plus, Trash2, Type } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import type { AppInfo } from '@shared/ipc'
-import { Button, Card, Pill, Segmented, Slider, Toggle } from '@renderer/components/ui'
+import { Button, Card, Pill, Slider, Toggle } from '@renderer/components/ui'
 import type { UiSettings } from '@renderer/lib/settings'
 
 const TEXT_SIZES = [
@@ -33,7 +33,7 @@ export function SettingsView({ ui, setUi }: { ui: UiSettings; setUi: (p: Partial
   const sizeName = TEXT_SIZES.find((s) => s.px === ui.textSize)?.name ?? `${ui.textSize}px`
 
   return (
-    <div className="stack">
+    <>
       <div className="view-head">
         <h1>Settings</h1>
         {info && <p>Version {info.version}</p>}
@@ -57,23 +57,11 @@ export function SettingsView({ ui, setUi }: { ui: UiSettings; setUi: (p: Partial
           </Button>
         </Card>
 
-        <Card title="Text and display" icon={Type}>
-          <Row title="Text size" desc={sizeName}>
+        <Card title="Text size" icon={Type}>
+          <Row title="Size" desc={sizeName}>
             <div style={{ width: '12rem' }}>
               <Slider label="Text size" min={16} max={22} step={2} value={ui.textSize} onChange={(v) => setUi({ textSize: v })} />
             </div>
-          </Row>
-          <Row title="Theme">
-            <Segmented
-              label="Theme"
-              value={ui.theme}
-              onChange={(theme) => setUi({ theme })}
-              options={[
-                { value: 'light', label: 'Light' },
-                { value: 'dark', label: 'Dark' },
-                { value: 'system', label: 'Auto' }
-              ]}
-            />
           </Row>
         </Card>
 
@@ -121,13 +109,13 @@ export function SettingsView({ ui, setUi }: { ui: UiSettings; setUi: (p: Partial
           </Row>
         </Card>
 
-        <Card title="About" icon={Palette}>
+        <Card title="About">
           <p className="muted small">
             Red Zone Ready recommends moves. It never changes your lineup, roster, claims or trades in ESPN: you make
             every change yourself.
           </p>
         </Card>
       </div>
-    </div>
+    </>
   )
 }

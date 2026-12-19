@@ -6,6 +6,8 @@ const api: RzrApi = {
   onNavigate: (handler) => {
     const listener = (_e: IpcRendererEvent, route: string): void => handler(route)
     ipcRenderer.on('app:navigate', listener)
+    // Tell the main process we're listening, so it can send a tab it was holding.
+    ipcRenderer.send('app:ready')
     return () => ipcRenderer.removeListener('app:navigate', listener)
   },
   setAlertBadge: (level) => ipcRenderer.send('app:badge', level)

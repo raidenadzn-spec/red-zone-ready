@@ -1,8 +1,8 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { DAY_KEYS, dayKeyFor, type DayKey } from '@shared/days'
-import { NewsPanel } from './components/NewsPanel'
-import { StatusStrip } from './components/StatusStrip'
-import { TopBar } from './components/TopBar'
+import { Header } from './components/Header'
+import { MatchupCard, NewsPanel, WinGauge } from './components/RightRail'
+import { Sidebar } from './components/Sidebar'
 import type { LeagueFilter, Route } from './lib/route'
 import { useUiSettings } from './lib/settings'
 import { AccuracyView } from './views/AccuracyView'
@@ -11,7 +11,7 @@ import { HistoryView } from './views/HistoryView'
 import { SettingsView } from './views/SettingsView'
 import { StyleGuide } from './views/StyleGuide'
 
-function useToday(): ReturnType<typeof dayKeyFor> {
+function useToday(): DayKey {
   const [today, setToday] = useState(() => dayKeyFor(new Date()))
   useEffect(() => {
     const id = setInterval(() => setToday(dayKeyFor(new Date())), 60_000)
@@ -67,14 +67,18 @@ export function App(): ReactNode {
   }
 
   return (
-    <div className="shell">
-      <div>
-        <TopBar route={route} setRoute={setRoute} today={today} leagues={[]} league={league} setLeague={setLeague} />
-        <StatusStrip lastRefresh={null} />
-      </div>
-      <div className="body">
-        <main className="main">{content}</main>
-        <NewsPanel open={ui.newsOpen} setOpen={(newsOpen) => setUi({ newsOpen })} />
+    <div className="frame">
+      <Sidebar route={route} setRoute={setRoute} goToday={() => setRoute({ view: 'day', day: today })} />
+      <div className="workspace">
+        <Header route={route} setRoute={setRoute} today={today} leagues={[]} league={league} setLeague={setLeague} />
+        <div className="content">
+          <main className="column">{content}</main>
+          <aside className="column" aria-label="Matchup and news">
+            <MatchupCard />
+            <WinGauge value={null} />
+            <NewsPanel open={ui.newsOpen} setOpen={(newsOpen) => setUi({ newsOpen })} />
+          </aside>
+        </div>
       </div>
     </div>
   )

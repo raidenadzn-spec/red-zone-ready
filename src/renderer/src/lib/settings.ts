@@ -6,11 +6,10 @@ import { useCallback, useEffect, useState } from 'react'
  */
 export interface UiSettings {
   textSize: number // root font size in px
-  theme: 'light' | 'dark' | 'system'
   newsOpen: boolean
 }
 
-const DEFAULTS: UiSettings = { textSize: 18, theme: 'light', newsOpen: true }
+const DEFAULTS: UiSettings = { textSize: 18, newsOpen: true }
 const KEY = 'rzr.ui'
 
 function load(): UiSettings {
@@ -28,14 +27,6 @@ export function useUiSettings(): [UiSettings, (patch: Partial<UiSettings>) => vo
     localStorage.setItem(KEY, JSON.stringify(settings))
     const root = document.documentElement
     root.style.setProperty('--text-scale', `${settings.textSize}px`)
-    const media = window.matchMedia('(prefers-color-scheme: dark)')
-    const apply = (): void => {
-      const dark = settings.theme === 'dark' || (settings.theme === 'system' && media.matches)
-      root.dataset.theme = dark ? 'dark' : 'light'
-    }
-    apply()
-    media.addEventListener('change', apply)
-    return () => media.removeEventListener('change', apply)
   }, [settings])
 
   const update = useCallback((patch: Partial<UiSettings>) => setSettings((s) => ({ ...s, ...patch })), [])

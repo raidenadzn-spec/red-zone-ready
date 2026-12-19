@@ -91,7 +91,7 @@ Pushing the tag runs `.github/workflows/release.yml`, which tests the app, build
 
 - **`npm install` warns about install scripts:** run `npm install-scripts ls` to see them. This repo pre-approves `electron-winstaller` in `package.json`.
 - **Electron fails to start with "Electron failed to install correctly":** run `node node_modules/electron/install.js`.
-- **The app opens dark or with tiny text:** those are saved per computer; change them in Settings.
+- **Text is too small or too big:** change it in Settings → Text size. It is saved per computer.
 
 ## License
 

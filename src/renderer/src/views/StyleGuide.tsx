@@ -8,24 +8,23 @@ export function StyleGuide(): ReactNode {
   const [on, setOn] = useState(true)
   const [val, setVal] = useState(40)
   return (
-    <div className="stack">
+    <>
       <div className="view-head">
         <h1>Design system</h1>
         <p>Every component, in every state</p>
       </div>
-      <div className="grid">
-        <Tile icon={Trophy} title="Matchup" subtitle="Week 15" value="62%" />
-        <Tile icon={Users} title="Waivers" subtitle="3 targets" tone="slate" />
-        <Tile icon={Star} title="Pale tile" subtitle="Inspiration" tone="pale" />
-        <Tile icon={Gauge} title="Lavender tile" subtitle="Focus" tone="lavender" />
+      <div className="card tiles">
+        <Tile icon={Trophy} title="Accent tile" subtitle="Week 15" value="62%" accent />
+        <Tile icon={Users} title="Tile" subtitle="3 targets" />
+        <Tile icon={Star} title="Clickable tile" subtitle="Hover me" onClick={() => {}} />
+        <Tile icon={Gauge} title="Value tile" subtitle="Example" value="—" />
       </div>
       <div className="grid-2">
         <Card title="Buttons">
           <div style={{ display: 'flex', gap: '0.7rem', flexWrap: 'wrap' }}>
             <Button icon={Plus}>Default</Button>
             <Button variant="primary">Primary</Button>
-            <Button variant="slate">Slate</Button>
-            <Button variant="lavender">Lavender</Button>
+            <Button variant="outline">Outline</Button>
             <Button variant="danger">Danger</Button>
             <Button disabled>Disabled</Button>
           </div>
@@ -51,7 +50,7 @@ export function StyleGuide(): ReactNode {
           <div className="list">
             <ListRow icon={Shield} title="Default" />
             <ListRow icon={Heart} title="Injuries" subtitle="2 starters questionable" aside={<Pill tone="warn">Q</Pill>} />
-            <ListRow icon={Bell} title="Alerts" aside={<Pill tone="lavender">3 new</Pill>} />
+            <ListRow icon={Bell} title="Alerts" aside={<Pill tone="red">3 new</Pill>} />
             <ListRow icon={Search} title="Scouting" />
           </div>
         </Card>
@@ -66,13 +65,13 @@ export function StyleGuide(): ReactNode {
             </tbody>
           </table>
           <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem', flexWrap: 'wrap' }}>
-            <Pill>Neutral</Pill><Pill tone="sage">Healthy</Pill><Pill tone="warn">Questionable</Pill><Pill tone="danger">Out</Pill><Pill tone="lavender">Wind 22 mph</Pill>
+            <Pill>Neutral</Pill><Pill tone="good">+6.4%</Pill><Pill tone="warn">Questionable</Pill><Pill tone="danger">Out</Pill><Pill tone="red">Wind 22 mph</Pill>
           </div>
         </Card>
       </div>
       <Card>
         <EmptyState title="Empty state">A friendly message with a line illustration.</EmptyState>
       </Card>
-    </div>
+    </>
   )
 }

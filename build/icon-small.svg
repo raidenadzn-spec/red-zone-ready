@@ -2,13 +2,13 @@
   <defs>
     <clipPath id="sq"><rect x="0" y="0" width="512" height="512" rx="116"/></clipPath>
   </defs>
-  <rect x="0" y="0" width="512" height="512" rx="116" fill="#7D9A87"/>
-  <rect x="0" y="0" width="512" height="190" fill="#CF8679" clip-path="url(#sq)"/>
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="#121215"/>
+  <rect x="0" y="0" width="512" height="190" fill="#b81c25" clip-path="url(#sq)"/>
   <g fill="none" stroke="#FFFFFF" stroke-linecap="round" stroke-linejoin="round" stroke-width="44">
     <path d="M256 250 V 150 M160 150 H 352 M160 150 V 40 M352 150 V 40"/>
   </g>
   <g transform="translate(236 380) rotate(-60)">
     <path d="M-150 0 C -122 -118, 122 -118, 150 0 C 122 118, -122 118, -150 0 Z" fill="#FFFFFF"/>
-    <path d="M-50 0 H 50" stroke="#9C93CF" stroke-width="26" stroke-linecap="round"/>
+    <path d="M-50 0 H 50" stroke="#b81c25" stroke-width="26" stroke-linecap="round"/>
   </g>
 </svg>

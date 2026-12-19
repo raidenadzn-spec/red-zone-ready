@@ -9,6 +9,8 @@ import { createTray } from './tray'
 let mainWindow: BrowserWindow | null = null
 let tray: Tray | null = null
 let quitting = false
+/** A tab to open once the page says it is listening (from a notification, the tray or screenshots). */
+let pendingRoute: string | null = null
 
 if (!app.requestSingleInstanceLock()) {
   app.quit()
@@ -30,7 +32,7 @@ function createWindow(): BrowserWindow {
     minHeight: 680,
     show: false,
     icon: appIconPath,
-    backgroundColor: '#E9E8E4',
+    backgroundColor: '#0B0B0C',
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, '../preload/index.js'),
@@ -79,6 +81,10 @@ app.whenReady().then(() => {
     version: app.getVersion(),
     platform: process.platform
   }))
+  ipcMain.on('app:ready', (e) => {
+    if (pendingRoute) e.sender.send('app:navigate', pendingRoute)
+    pendingRoute = null
+  })
   ipcMain.on('app:badge', (_e, level: 'none' | 'info' | 'urgent') => {
     if (!mainWindow) return
     if (level === 'none') mainWindow.setOverlayIcon(null, '')
@@ -100,12 +106,12 @@ app.on('activate', () => {
 
 /** Used by `npm run screenshots` to render docs/ images: open a route, save a PNG, exit. */
 function captureForDocs(win: BrowserWindow, file: string, route?: string): void {
+  if (route) pendingRoute = route
   win.webContents.once('did-finish-load', () => {
-    if (route) win.webContents.send('app:navigate', route)
     setTimeout(async () => {
       const image = await win.webContents.capturePage()
       writeFileSync(file, image.toPNG())
       quit()
-    }, 1500)
+    }, 2000)
   })
 }

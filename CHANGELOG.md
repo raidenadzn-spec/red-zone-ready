@@ -5,8 +5,9 @@
 Milestone 1: the shell.
 
 - Electron + React + TypeScript app built with electron-vite.
-- Design system matching `docs/design-reference.jpg`: tiles, pill buttons, segmented controls, toggles, sliders, list rows, pill table and empty states, with light and dark themes.
-- Original app icon ("inside the red zone"), Windows `.ico`, tray glyphs, taskbar overlay badges, installer sidebar and social preview, all rendered from `build/*.svg` by `npm run icons`.
-- Top bar with league switcher, Mon–Sun day tabs that open on today, status strip, and a collapsible Injuries and news panel.
-- Settings with a working text-size slider and theme switch. History and Accuracy pages.
+- Dark dashboard design (black, charcoal glass cards, dark red accents) following `docs/design-reference.jpg`: left sidebar, dark red glow across the top, tiles, pill buttons, segmented controls, toggles, sliders, list rows, compact table and empty states.
+- Right column with this week's matchup, a win-probability gauge and the Injuries and news panel.
+- Original app icon ("inside the red zone") in black and dark red, Windows `.ico`, tray glyphs, taskbar overlay badges, installer sidebar and social preview, all rendered from `build/*.svg` by `npm run icons`.
+- Header with the date, Mon–Sun day tabs that open on today, and the league switcher.
+- Settings with a working text-size slider. History and Accuracy pages.
 - Tray app: closing the window keeps it running in the tray.

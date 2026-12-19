@@ -3,7 +3,7 @@ import { Card, EmptyState } from '@renderer/components/ui'
 
 export function HistoryView(): ReactNode {
   return (
-    <div className="stack">
+    <>
       <div className="view-head">
         <h1>History</h1>
         <p>Every recommendation, whether you followed it, and how it turned out</p>
@@ -14,6 +14,6 @@ export function HistoryView(): ReactNode {
           your season advice hit rate.
         </EmptyState>
       </Card>
-    </div>
+    </>
   )
 }

@@ -1,7 +1,7 @@
 import { ChevronRight, type LucideIcon } from 'lucide-react'
-import type { ButtonHTMLAttributes, ReactNode } from 'react'
+import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 
-type ButtonVariant = 'default' | 'primary' | 'slate' | 'lavender' | 'danger'
+type ButtonVariant = 'default' | 'primary' | 'outline' | 'danger'
 
 export function Button({
   variant = 'default',
@@ -21,12 +21,11 @@ export function Button({
 export function IconButton({
   icon: Icon,
   label,
-  active,
   ...rest
-}: ButtonHTMLAttributes<HTMLButtonElement> & { icon: LucideIcon; label: string; active?: boolean }): ReactNode {
+}: ButtonHTMLAttributes<HTMLButtonElement> & { icon: LucideIcon; label: string }): ReactNode {
   return (
-    <button className={`btn icon-btn ${active ? 'active' : ''}`} aria-label={label} title={label} {...rest}>
-      <Icon size="1.25em" aria-hidden />
+    <button className="btn icon-btn" aria-label={label} title={label} {...rest}>
+      <Icon size="1.15em" aria-hidden />
     </button>
   )
 }
@@ -40,38 +39,47 @@ export function Card({ title, icon: Icon, aside, children, className = '' }: {
 }): ReactNode {
   return (
     <section className={`card ${className}`}>
-      {title && (
-        <h3>
-          {Icon && <Icon size="1.1em" aria-hidden />}
-          <span style={{ flex: 1 }}>{title}</span>
+      {(title || aside) && (
+        <div className="card-head">
+          <h3>
+            {Icon && <Icon size="1.05em" aria-hidden />}
+            {title}
+          </h3>
           {aside}
-        </h3>
+        </div>
       )}
       {children}
     </section>
   )
 }
 
-export function Tile({ icon: Icon, title, subtitle, value, tone = 'sage', onClick }: {
+export function Tile({ icon: Icon, title, subtitle, value, accent, onClick }: {
   icon: LucideIcon
   title: string
   subtitle?: string
   value?: ReactNode
-  tone?: 'sage' | 'slate' | 'pale' | 'lavender'
+  accent?: boolean
   onClick?: () => void
 }): ReactNode {
-  const Tag = onClick ? 'button' : 'div'
-  return (
-    <Tag className={`tile ${tone}`} onClick={onClick} style={onClick ? { cursor: 'pointer' } : undefined}>
+  const body = (
+    <>
       <span className="tile-icon">
-        <Icon size="1.4em" aria-hidden />
+        <Icon size="1.3em" aria-hidden />
       </span>
       <span>
         <div className="tile-title">{title}</div>
         {subtitle && <div className="tile-sub">{subtitle}</div>}
       </span>
       {value !== undefined && <span className="tile-value">{value}</span>}
-    </Tag>
+    </>
+  )
+  const cls = `tile ${accent ? 'accent' : ''}`
+  return onClick ? (
+    <button className={cls} onClick={onClick}>
+      {body}
+    </button>
+  ) : (
+    <div className={cls}>{body}</div>
   )
 }
 
@@ -82,15 +90,14 @@ export interface SegmentOption<T extends string> {
   title?: string
 }
 
-export function Segmented<T extends string>({ options, value, onChange, label, tone }: {
+export function Segmented<T extends string>({ options, value, onChange, label }: {
   options: SegmentOption<T>[]
   value: T
   onChange: (v: T) => void
   label: string
-  tone?: 'slate'
 }): ReactNode {
   return (
-    <div className={`segmented ${tone ?? ''}`} role="group" aria-label={label}>
+    <div className="segmented" role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o.value} aria-pressed={o.value === value} title={o.title} onClick={() => onChange(o.value)}>
           {o.label}
@@ -127,6 +134,7 @@ export function Slider({ value, min, max, step = 1, onChange, label }: {
   onChange: (v: number) => void
   label: string
 }): ReactNode {
+  const fill = `${((value - min) / (max - min)) * 100}%`
   return (
     <input
       className="slider"
@@ -136,6 +144,7 @@ export function Slider({ value, min, max, step = 1, onChange, label }: {
       min={min}
       max={max}
       step={step}
+      style={{ '--fill': fill } as CSSProperties}
       onChange={(e) => onChange(Number(e.target.value))}
     />
   )
@@ -163,7 +172,7 @@ export function ListRow({ icon: Icon, title, subtitle, aside, onClick }: {
   )
 }
 
-export function Pill({ tone, children }: { tone?: 'sage' | 'warn' | 'danger' | 'lavender'; children: ReactNode }): ReactNode {
+export function Pill({ tone, children }: { tone?: 'good' | 'warn' | 'danger' | 'red'; children: ReactNode }): ReactNode {
   return <span className={`pill ${tone ?? ''}`}>{children}</span>
 }
 
@@ -183,15 +192,17 @@ function PlaybookIllustration(): ReactNode {
   return (
     <svg width="132" height="112" viewBox="0 0 132 112" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <rect x="30" y="14" width="72" height="92" rx="12" />
-      <rect x="50" y="8" width="32" height="14" rx="6" fill="var(--surface)" />
+      <rect x="50" y="8" width="32" height="14" rx="6" fill="var(--card-solid)" />
       <circle cx="50" cy="44" r="6" />
       <circle cx="66" cy="44" r="6" />
       <circle cx="82" cy="44" r="6" />
       <path d="M46 80 l8 8 M54 80 l-8 8" />
       <path d="M76 78 l8 8 M84 78 l-8 8" />
-      <path d="M50 76 C 48 64, 58 58, 66 56" strokeDasharray="3 5" />
-      <path d="M80 74 C 86 64, 94 58, 96 50" strokeDasharray="3 5" />
-      <path d="M92 52 l4 -2 l1 5" />
+      <g className="accent">
+        <path d="M50 76 C 48 64, 58 58, 66 56" strokeDasharray="3 5" />
+        <path d="M80 74 C 86 64, 94 58, 96 50" strokeDasharray="3 5" />
+        <path d="M92 52 l4 -2 l1 5" />
+      </g>
       <path d="M14 30 l6 3 M12 44 h7 M112 34 l6 -3 M114 48 h7" opacity="0.5" />
     </svg>
   )
