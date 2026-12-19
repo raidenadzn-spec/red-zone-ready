@@ -1,0 +1,36 @@
+appId: com.raidenadzn-spec.red-zone-ready
+productName: Red Zone Ready
+copyright: Copyright © 2026 Red Zone Ready contributors
+directories:
+  output: release/${version}
+  buildResources: build
+files:
+  - out/**
+  - resources/**
+  - package.json
+  - '!**/*.map'
+asarUnpack:
+  - resources/**
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+  artifactName: Red-Zone-Ready-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Red Zone Ready
+  uninstallDisplayName: Red Zone Ready
+  installerIcon: build/icon.ico
+  uninstallerIcon: build/icon.ico
+  installerHeaderIcon: build/icon.ico
+  installerSidebar: build/installerSidebar.bmp
+  uninstallerSidebar: build/installerSidebar.bmp
+publish:
+  provider: github
+  owner: raidenadzn-spec
+  repo: red-zone-ready
