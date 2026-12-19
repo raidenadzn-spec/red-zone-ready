@@ -34,4 +34,4 @@ publish:
   provider: github
   owner: raidenadzn-spec
   repo: red-zone-ready
-  releaseType: release
+  releaseType: draft
