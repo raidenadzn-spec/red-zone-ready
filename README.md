@@ -56,6 +56,16 @@ The tabs along the top are the days of the week. Each day has a job:
 - **Updates install themselves.** When one is ready, a bar at the top says **Restart to update**.
 - **Something wrong?** Settings → **Copy log**, then paste it in a message to whoever set this up. The log never contains your ESPN sign-in.
 
+### Optional: plain-English summaries with Claude
+
+If you have your own Claude subscription (Pro or Max), the app can write a short summary of each day's page. It uses **your** Claude account on **your** computer, so it counts against your plan and nobody else's.
+
+1. Install **Claude Code** from [claude.com/claude-code](https://claude.com/claude-code).
+2. Open it once and sign in with **your own** Claude account.
+3. In Red Zone Ready, open **Settings** and turn on **AI summaries**.
+
+Everything else in the app works without this.
+
 <p align="center"><img src="docs/screenshots/day-tue.png" alt="The Tuesday tab: the waiver claim plan" width="820"></p>
 
 ### How good are the recommendations?

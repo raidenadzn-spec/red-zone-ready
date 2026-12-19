@@ -189,7 +189,10 @@ export function analyzeLeague(data: LeagueData, model: Model, leagueName: string
   }
   const mineIds = recommended.map((r) => r.playerId).filter((x): x is number => x !== null)
   const theirIds = opponentLineup.map((r) => r.playerId).filter((x): x is number => x !== null)
-  const win = opponentId !== null && mineIds.length ? simulateMatchup(mineIds.map(toSim), theirIds.map(toSim), model) : null
+  // Without calibrated outcome ranges every simulated game is identical, so the result would be a
+  // false 0% or 100%: show "—" instead.
+  const hasRanges = Object.values(model.residuals).some((b) => b.length > 0)
+  const win = hasRanges && opponentId !== null && mineIds.length ? simulateMatchup(mineIds.map(toSim), theirIds.map(toSim), model) : null
   const strategy = win ? strategyFor(win.winProbability, myRoster, recommended, cards) : null
 
   // ---------- needs ----------

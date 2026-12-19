@@ -133,6 +133,21 @@ export async function refreshAll(opts: { live?: boolean } = {}): Promise<Refresh
       book.fail('ESPN', err)
     }
   }
+  // ESPN's all-players news feed sometimes fails (HTTP 500). Then ask per player, for the players
+  // that matter: everyone in each matchup and the top waiver targets.
+  if (!news.length && !opts.live && Object.keys(snapshots).length) {
+    const ids = new Set<number>()
+    for (const s of Object.values(snapshots)) {
+      for (const r of [...s.lineup.current, ...s.opponentLineup]) if (r.playerId !== null) ids.add(r.playerId)
+      for (const c of s.waivers.plan.slice(0, 5)) ids.add(c.playerId)
+    }
+    for (const id of [...ids].slice(0, 45)) {
+      const res = await attempt(book, 'News', async () => book.ok('News', await espn.playerNews(id)))
+      if (res) news.push(...parseNews(res).map((n) => ({ ...n, playerId: n.playerId || id })))
+    }
+    news = [...new Map(news.map((n) => [n.id, n])).values()].sort((a, b) => b.published - a.published)
+  }
+
   const week = Object.values(snapshots)[0]?.week ?? seasonWeek
   const tuesday = new Date()
   tuesday.setHours(0, 0, 0, 0)
@@ -411,15 +426,13 @@ export function lineMoves(board: ScoreboardGame[], since: number): LineMove[] {
 function parseNews(json: any): NewsItem[] {
   const feed: any[] = json?.feed ?? []
   return feed
-    .filter((f) => f.playerId || f.related?.length)
     .map((f) => ({
       id: String(f.id),
-      playerId: Number(f.playerId ?? 0),
+      playerId: Number(f.playerId ?? f.related?.find((r: any) => r.type === 'player')?.id ?? 0),
       headline: f.headline ?? '',
       story: stripHtml(f.story ?? f.description ?? '').slice(0, 600),
       published: Date.parse(f.published ?? f.lastModified ?? '') || 0
     }))
-    .filter((n) => n.playerId)
 }
 
 export function stripHtml(s: string): string {

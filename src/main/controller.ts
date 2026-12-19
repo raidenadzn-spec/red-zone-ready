@@ -86,11 +86,14 @@ let running: Promise<void> | null = null
 
 export function refresh(opts: { live?: boolean } = {}): Promise<void> {
   if (running) return running
+  // Nothing to do before sign-in and setup. Checked before `running` is set: an early return inside
+  // the async body would leave `running` holding a finished promise, and every later refresh would
+  // silently reuse it (the 1.0.0 "Nothing to show yet" bug).
+  if (!loadAuth() && !listLeagues().length) return Promise.resolve()
   running = (async () => {
-    if (!loadAuth() && !listLeagues().length) return
-    state.refreshing = !opts.live
-    push()
     try {
+      state.refreshing = !opts.live
+      push()
       const res = await refreshAll(opts)
       state.authProblem = res.authProblem
       state.status = res.status

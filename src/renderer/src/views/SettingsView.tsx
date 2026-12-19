@@ -112,7 +112,7 @@ export function SettingsView({ state, ui, setUi, onAddLeagues }: {
                 <div>Plain-English write-ups with Claude</div>
                 <div className="desc">
                   {state.ai.available
-                    ? 'Uses the Claude Code app signed in on this computer (your Claude plan, never a paid API key). Only the numbers on the page are sent. Off by default.'
+                    ? 'Uses the Claude account signed in to Claude Code on this computer, so it counts against that account’s plan, never anyone else’s and never a paid API key. Only the numbers on the page are sent. Off by default.'
                     : `${state.ai.reason ?? 'Claude Code isn’t installed.'} This is optional; everything else works without it.`}
                 </div>
               </div>

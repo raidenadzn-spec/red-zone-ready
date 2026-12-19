@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1
+
+- **Fixed:** after first-time setup the app showed "Nothing to show yet" and never downloaded anything, and the refresh button did nothing. The refresh that runs at launch, before sign-in, left a lock behind. Restarting the app also fixed it; this update fixes it for good.
+- **Fixed:** injuries and news stayed empty when ESPN's all-players news feed fails (it currently returns errors). The app now asks for news per player, for everyone in your matchups and your top waiver targets.
+- If the calibrated model ever fails to load, win probability shows "—" instead of a misleading 0% or 100%.
+- Settings and README spell out that AI summaries use the Claude account signed in on that computer.
+
 ## 1.0.0
 
 The full app.
