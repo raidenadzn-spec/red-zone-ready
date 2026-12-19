@@ -12,7 +12,8 @@
     "skipLibCheck": true,
     "isolatedModules": true,
     "composite": true,
-    "paths": { "@shared/*": ["./src/shared/*"] }
+    "paths": { "@shared/*": ["./src/shared/*"],
+      "@engine/*": ["./src/engine/*"] }
   },
-  "include": ["electron.vite.config.ts", "src/main/**/*", "src/preload/**/*", "src/shared/**/*", "vitest.config.ts"]
+  "include": ["electron.vite.config.ts", "src/main/**/*", "src/preload/**/*", "src/shared/**/*", "src/engine/**/*", "scripts/**/*.ts", "vitest.config.ts"]
 }

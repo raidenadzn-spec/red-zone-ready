@@ -4,46 +4,78 @@
 
 **Your fantasy game plan, inside the 20.**
 
-Red Zone Ready is a Windows app that helps you manage and win your ESPN fantasy football leagues. It looks at your leagues every day and tells you who to start, who to claim on waivers, which injuries matter and which trades make sense.
+Red Zone Ready is a Windows app that helps you manage and win your ESPN fantasy football leagues. Every day it looks at your leagues and tells you who to start, who to claim on waivers and what to bid, which injuries matter, and which trades make sense.
 
-It **only recommends**. It never changes your lineup, roster, claims or trades in ESPN: you make every change yourself.
+It **only recommends**. It never changes your lineup, roster, claims or trades on ESPN. You make every change yourself.
 
-> **Status:** early development. Milestone 1 (the app shell, design and icon) is done. ESPN sign-in and real data come next. See [CHANGELOG.md](CHANGELOG.md).
-
-<p align="center"><img src="docs/screenshots/day-fri.png" alt="The Friday tab" width="800"></p>
+<p align="center"><img src="docs/screenshots/day-thu.png" alt="The Thursday tab: lineup changes, Thursday night players, the recommended lineup and win probability" width="820"></p>
 
 ---
 
 ## For users
 
-### Install
+### Install (about 2 minutes)
 
-1. Go to the [Releases page](https://github.com/raidenadzn-spec/red-zone-ready/releases/latest).
-2. Under **Assets**, click the file that ends in `Setup-….exe` to download it.
-3. Open the downloaded file.
-4. Windows may show a blue box that says **"Windows protected your PC"**. This happens because the app isn't from a big company that pays for a signing certificate. Click **More info**, then click **Run anyway**.
-5. Follow the installer. When it finishes, Red Zone Ready opens, and you'll find it in the Start menu.
+You don't need to download the code. Download the installer:
+
+1. Go to the **[Releases page](https://github.com/raidenadzn-spec/red-zone-ready/releases/latest)**.
+2. Under **Assets**, click **`Red-Zone-Ready-Setup-….exe`** to download it.
+3. Open the downloaded file (it's in your **Downloads** folder).
+4. Windows may show a blue box that says **"Windows protected your PC"**. That happens because this free app isn't from a big company that pays for a signing certificate. Click **More info**, then **Run anyway**.
+5. Click through the installer. When it finishes, Red Zone Ready opens. It's also in the Start menu and on your desktop.
 
 ### First time
 
 1. Click **Get started**.
-2. Sign in to ESPN on the page that opens. This is ESPN's own sign-in page.
-3. Tick the leagues you want, and check that the right team is marked as yours.
+2. Click **Open ESPN sign-in**. ESPN's own sign-in page opens: use the same email and password you use for ESPN Fantasy. The window closes by itself when you're signed in.
+3. Your leagues appear. Tick the ones you want help with. If a league is missing, copy its address from your browser while you're on the league page, and paste it under **Add a league with its link**.
+4. Click **Done**. The first download takes a minute or two.
 
-That's it. The app opens on today's tab.
+That's it. From then on the app opens on today's tab.
+
+<p align="center"><img src="docs/screenshots/setup.png" alt="The welcome screen" width="640"></p>
 
 ### Every day
 
-- The tabs along the top are the days of the week. Each day has its own job: Tuesday is waiver claims, Thursday is your lineup, Sunday is the final check before kickoff.
-- Closing the window keeps Red Zone Ready running next to the clock, so it can send you alerts. To quit completely, right-click its icon next to the clock and choose **Quit**.
-- Text too small? Open **Settings** (the gear in the top right) and drag **Text size**.
-- Updates install themselves. When one is ready, the app asks you to restart.
+The tabs along the top are the days of the week. Each day has a job:
+
+| Tab | What it shows |
+| --- | --- |
+| **Mon** | Last week's score, the best lineup you could have played, standings |
+| **Tue** | Your waiver claim plan, in order, with who to drop, what to bid and who you're competing with |
+| **Wed** | Who got whom on waivers, the best free agents left, D/ST and kicker streaming |
+| **Thu** | Lineup changes to make, Thursday night players, your win probability |
+| **Fri** | Injury report, trade ideas, handcuffs, bye-week and playoff holes |
+| **Sat** | Weather for your matchup, betting lines that moved, scouting your opponent |
+| **Sun** | Starters who won't play, the final lineup, live scoring |
+
+- Click any player to see exactly where his number came from: ESPN's projection in your league's scoring, each adjustment and why, his last 4 weeks, and his latest news.
+- **"—" means "not available."** The app never makes up a number.
+- **Alerts:** closing the window keeps the app running next to the clock, so it can tell you about a dropped player worth grabbing, an injury to a starter, or a lineup change before kickoff. To quit completely, right-click its icon next to the clock and choose **Quit**. You can turn each alert on or off in **Settings**, and set quiet hours.
+- **Text too small?** Open **Settings** (the gear at the bottom left) and drag **Text size**.
+- **Updates install themselves.** When one is ready, a bar at the top says **Restart to update**.
+- **Something wrong?** Settings → **Copy log**, then paste it in a message to whoever set this up. The log never contains your ESPN sign-in.
+
+<p align="center"><img src="docs/screenshots/day-tue.png" alt="The Tuesday tab: the waiver claim plan" width="820"></p>
+
+### How good are the recommendations?
+
+The **Accuracy** page shows the test. For each NFL season from 2022 to 2025, the app's adjustments were chosen using only earlier seasons and then scored against what actually happened, about 21,000 player-weeks in all, compared with ESPN's own projections:
+
+| | ESPN projections | Red Zone Ready |
+| --- | --- | --- |
+| Average miss per player | 4.72 points | 4.70 points |
+| Close start/sit calls right (players within 3 points of each other) | 51.0% | 51.6% |
+
+It beat ESPN's projections in every one of those seasons. The edge is real but small, because ESPN's projections are already good. Only adjustments that held up in this test are used: 13 of the 45 that were tried. The rest are listed as "didn't help" on the Accuracy page.
+
+Screenshots in this README use a **sample league**: real NFL players, projections, weather and betting lines, with made-up league and team names.
 
 ---
 
 ## For developers
 
-Requires Node.js 24 and Windows (the app targets Windows; development also works on macOS and Linux, except for the installer build).
+Requires Node.js 24 on Windows. Development also works on macOS and Linux, except the installer build.
 
 ```sh
 git clone https://github.com/raidenadzn-spec/red-zone-ready.git
@@ -56,27 +88,41 @@ npm run typecheck
 npm run dist       # build the Windows installer into release/
 ```
 
-Other scripts:
-
 | Script | What it does |
 | --- | --- |
-| `npm run icons` | Renders `build/icon.svg`, `build/icon-small.svg` and `build/tray.svg` into the `.ico`, PNGs, tray glyphs, installer sidebar and `docs/social-preview.png` |
-| `npm run screenshots` | After `npm run build`, saves screens to `docs/screenshots/` (e.g. `npm run screenshots -- day-tue settings`) |
+| `npm run calibrate` | Downloads ESPN weekly projections and results for 2019–2025 plus nflverse schedules, lines, weather, injuries and snap counts; fits every adjustment, the outcome ranges, correlations and injury play rates; runs the rolling backtest; writes `resources/model.json` |
+| `npm run backtest` | The same fit and backtest, printing the report without writing anything |
+| `npm run demo` | Builds the sample league (real current NFL data, made-up league) into `.cache/` for screenshots |
+| `npm run screenshots` | After `npm run build` (and `npm run demo`), saves screens to `docs/screenshots/` (e.g. `npm run screenshots -- day-tue settings`) |
+| `npm run icons` | Renders `build/*.svg` into the `.ico`, PNGs, tray glyphs, installer sidebar and social preview |
 
-In `npm run dev`, press **Ctrl+Shift+K** to open the design-system page.
+In `npm run dev`, press **Ctrl+Shift+K** for the design-system page.
 
-### Project layout
+### How it works
 
 ```
-src/main/       Electron main process: window, tray, (later) data sources, scheduler, notifications
-src/preload/    The small, typed bridge the UI uses (window.rzr)
-src/renderer/   React UI: components/, views/, styles/
-src/shared/     Types and pure logic shared by both sides
-build/          Icon sources and installer art
-resources/      Icons the running app loads
+src/engine/     Pure, tested logic: league scoring, adjustments, lineup solver (Hungarian),
+                Monte Carlo matchups (10,000 runs), waivers/FAAB, trades, needs, analysis
+src/main/       Electron main process: ESPN sign-in and API client, data sources, SQLite
+                (node:sqlite), scheduler and notifications, updater, optional AI write-ups
+src/preload/    The typed bridge the UI uses (window.rzr)
+src/renderer/   React UI
+src/shared/     Types shared by both sides
+scripts/        calibrate/backtest, sample league, screenshots, icons
+resources/      model.json (the calibrated model) and icons the running app loads
 ```
 
-Nothing user-specific lives in the repo. League IDs, team IDs and the ESPN sign-in are created at runtime and kept in the user's app data folder (`%APPDATA%\Red Zone Ready`), with the sign-in encrypted by Windows.
+**Data sources:** ESPN Fantasy API (your leagues, rules, rosters, projections, injuries, news) · ESPN NFL scoreboard (kickoffs, spreads, totals) · [nflverse](https://github.com/nflverse/nflverse-data) (defense vs position, usage, history for calibration) · [Open-Meteo](https://open-meteo.com) (kickoff weather) · [Sleeper](https://docs.sleeper.com) (trending adds) · [DynastyProcess](https://github.com/dynastyprocess/data) player ID map.
+
+**Data integrity rules:**
+- Every number shown comes from one of those sources or is computed from them. Missing data shows as "—".
+- Every adjustment is a ratio of actual to ESPN-projected points, fitted from history with a bootstrap 95% range. It ships only if that range rules out "no effect" and it lowered error in the rolling backtest.
+- Scoring always uses each league's own rules from ESPN.
+- Estimates that are heuristics rather than calibrated (for example, "still there" for waiver-order leagues) are labelled as estimates.
+
+**Privacy:** nothing user-specific is in the repo. Leagues, teams and the ESPN sign-in are created at runtime in `%APPDATA%\Red Zone Ready`, and the sign-in cookies are encrypted with Windows (Electron `safeStorage`). The app never logs or displays them.
+
+**Optional AI write-ups** use the user's own Claude Code sign-in (`claude -p`). The child process runs with `ANTHROPIC_API_KEY` and `ANTHROPIC_AUTH_TOKEN` removed so it can never bill an API account. Only the numbers already on the page are sent. Off by default, limited to 6 a day, and labelled "Written by AI".
 
 ### Cutting a release
 
@@ -85,13 +131,12 @@ npm version minor          # or patch / major
 git push --follow-tags
 ```
 
-Pushing the tag runs `.github/workflows/release.yml`, which tests the app, builds the installer on Windows and attaches it to a GitHub Release. Installed copies pick up the new version on their next launch.
+Pushing the tag runs `.github/workflows/release.yml`, which lints, tests, builds the installer on Windows and publishes a GitHub Release with it and `latest.yml`. Installed copies update themselves on their next launch.
 
 ### Troubleshooting
 
-- **`npm install` warns about install scripts:** run `npm install-scripts ls` to see them. This repo pre-approves `electron-winstaller` in `package.json`.
-- **Electron fails to start with "Electron failed to install correctly":** run `node node_modules/electron/install.js`.
-- **Text is too small or too big:** change it in Settings → Text size. It is saved per computer.
+- **`npm install` warns about install scripts:** this repo pre-approves `electron-winstaller` and `esbuild` in `package.json`. If Electron then fails with "Electron failed to install correctly", run `node node_modules/electron/install.js`.
+- **League data:** the ESPN league requests (`src/main/espn/parse.ts`) are covered by fixture tests in `tests/parse.test.ts`. The scoring and rules parser are also checked against ESPN's real default PPR settings by `npm run demo` (every projection must match ESPN's own total).
 
 ## License
 

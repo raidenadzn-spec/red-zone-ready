@@ -5,6 +5,7 @@ export default defineConfig({
   resolve: {
     alias: {
       '@shared': resolve('src/shared'),
+      '@engine': resolve('src/engine'),
       '@renderer': resolve('src/renderer/src')
     }
   },
